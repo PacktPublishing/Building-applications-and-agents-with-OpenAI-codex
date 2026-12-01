@@ -174,3 +174,21 @@ From the repository root, using the existing synced environment:
 
 See the [REPL runbook](lab-10-repl/reference-solution/README.md) for standalone
 setup and the manual conversation exercise.
+
+## Lab 11 AgentCore Runtime
+
+From the repository root, set up the isolated Python 3.12 environment and
+run the local agent:
+
+```bash
+cd lab-11-agentcore-runtime/reference-solution
+uv venv --python 3.12 .venv
+uv pip sync --python .venv/bin/python requirements.lock
+.venv/bin/python run_reference.py
+```
+
+The demo skips cleanly without `OPENAI_API_KEY`. With a key, it calls OpenAI
+through the SDK and looks up synthetic Seattle weather. Pass
+`"What is the weather in San Francisco?"` to try another city. The separate AWS
+exercise covers CodeZip deployment, Secrets Manager, SigV4 invocation,
+CloudWatch trace inspection, and cleanup. See the [deployment runbook](lab-11-agentcore-runtime/reference-solution/README.md).

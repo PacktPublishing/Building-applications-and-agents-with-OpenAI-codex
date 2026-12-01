@@ -17,6 +17,8 @@ lab-06-multi-agent-architecture-visualization/
 lab-07-realtime-voice-agent/
 lab-08-sandboxagent/
 lab-09-sql-analyzer/
+lab-10-repl/
+lab-11-agentcore-runtime/
 replay-environment/
   .agents/
     skills/
@@ -60,7 +62,7 @@ Each `reference-solution/` should contain:
 - Require OpenAI Agents SDK `openai-agents>=0.23.1` in every lab's
   `pyproject.toml` or `requirements.txt`; exact pins must be 0.23.1 or newer.
 - Lab 00 is Codex workflow only.
-- Labs 01-07, 09, and 10 use SDK `Agent` objects.
+- Labs 01-07 and 09-11 use SDK `Agent` objects.
 - Lab 08 uses SDK `SandboxAgent`.
 - Keep important SDK objects visible in the labs: `Agent`, `SandboxAgent`,
   `Runner`, `RunConfig`, `SandboxRunConfig`, tools, handoffs, guardrails,

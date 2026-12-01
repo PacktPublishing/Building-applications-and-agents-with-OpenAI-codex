@@ -23,6 +23,7 @@ labs/
   lab-04-handoffs-patterns/prompt-pack.md
   lab-08-sandboxagent/prompt-pack.md
   lab-09-sql-analyzer/prompt-pack.md
+  lab-11-agentcore-runtime/prompt-pack.md
 solutions/
 ```
 

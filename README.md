@@ -9,7 +9,7 @@ reference solution, so you can either rebuild a lab with Codex or study and run
 the result directly.
 
 The reference implementations are SDK-first: Lab 00 teaches Codex workflow,
-Labs 01-07, 09, and 10 use direct OpenAI Agents SDK `Agent` flows, and Lab 08
+Labs 01-07 and 09-11 use direct OpenAI Agents SDK `Agent` flows, and Lab 08
 uses direct SDK `SandboxAgent` with Unix-local `SandboxRunConfig`.
 
 ## Labs
@@ -29,6 +29,7 @@ The labs are numbered in the suggested order. Each title links to the lab brief.
 | 08 | [SandboxAgent Sampler](lab-08-sandboxagent/lab-brief.md) | Use a sandboxed workspace, shell, skills, memory, and resumption |
 | 09 | [SQL Analyzer Agent](lab-09-sql-analyzer/lab-brief.md) | Build a full business reference solution with read-only SQL tools and run context |
 | 10 | [Interactive Agent REPL](lab-10-repl/lab-brief.md) | Test conversation history and streaming in a terminal |
+| 11 | [Deploy an OpenAI Agent on AgentCore Runtime](lab-11-agentcore-runtime/lab-brief.md) | Package an SDK agent for Amazon Bedrock AgentCore and inspect its spans in CloudWatch |
 
 ### Suggested path
 
@@ -43,6 +44,7 @@ The labs are numbered in the suggested order. Each title links to the lab brief.
 5. Lab 08 moves to `SandboxAgent` with a Unix-local sandbox.
 6. Lab 09 brings these ideas together in a full business reference solution.
 7. Lab 10 is a short optional exercise you can take any time after Lab 01.
+8. Lab 11 takes an SDK agent from a local run to AgentCore Runtime and CloudWatch.
 
 ## Requirements
 
@@ -53,6 +55,9 @@ The labs are numbered in the suggested order. Each title links to the lab brief.
   run without one.
 - Lab 06: the Graphviz `dot` executable (for example `brew install graphviz`).
 - Lab 07 browser example: Node.js 20 or newer and npm.
+- Lab 11: Python 3.12 for the isolated reference environment. The deployment
+  exercise also requires Node.js 20.12+, the AgentCore CLI, AWS CLI v2, and an AWS
+  account.
 
 All text-based Agent and SandboxAgent references default to `gpt-6-luna`.
 Lab 07's speech, transcription, and browser realtime paths keep their
@@ -80,9 +85,8 @@ Install the locked workspace dependencies from the repository root:
 uv sync --frozen
 ```
 
-This one environment covers Labs 00-04 and 07-10. Labs 05 and 06 each have their
-own `requirements.txt`; see the [run guide](run-reference-guide.md) for their
-setup.
+This one environment covers Labs 00-04 and 07-10. Labs 05, 06, and 11 have
+their own dependency setup in the [run guide](run-reference-guide.md).
 
 Provide your API key by exporting it, or by putting it in a `.env` file at the
 repository root. Most lab entry points load `.env` automatically, and it is

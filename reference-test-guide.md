@@ -133,3 +133,29 @@ cd lab-10-repl/reference-solution
 
 Live behavior is checked with the [manual REPL exercise](lab-10-repl/lab-brief.md);
 mocked offline checks do not prove model responses.
+
+## Lab 11 AgentCore and ADOT checks
+
+From the repository root:
+
+```bash
+cd lab-11-agentcore-runtime/reference-solution
+uv venv --python 3.12 .venv
+uv pip sync --python .venv/bin/python requirements.lock
+uv pip install --python .venv/bin/python -r requirements-dev.txt -c requirements.lock
+.venv/bin/python -m pytest -q
+```
+
+Offline checks exercise the runtime HTTP contract, credential loading, AWS
+invocation arguments, and deployment settings. They also run the real SDK tool
+loop against a mock OpenAI transport and verify ADOT trace export to the console
+in a subprocess.
+
+With `OPENAI_API_KEY` set, opt in to a live model call:
+
+```bash
+RUN_AGENTCORE_OPENAI_SMOKE=1 .venv/bin/python -m pytest -q tests/test_openai_integration.py
+```
+
+For local CodeZip packaging with `agentcore build` and live CloudWatch acceptance, see the
+[AgentCore runbook](lab-11-agentcore-runtime/reference-solution/README.md).

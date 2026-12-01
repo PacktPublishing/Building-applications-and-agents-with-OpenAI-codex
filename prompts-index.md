@@ -16,6 +16,7 @@ reference implementations.
 | 08 | `lab-08-sandboxagent/prompt-pack.md` |
 | 09 | `lab-09-sql-analyzer/prompt-pack.md` |
 | 10 | [Interactive Agent REPL](lab-10-repl/prompt-pack.md) |
+| 11 | [Deploy an OpenAI Agent on AgentCore Runtime](lab-11-agentcore-runtime/prompt-pack.md) |
 
 Prompt packs are part of the lab deliverable. When a reference solution is
 rebuilt, record prompt IDs and verification in that lab's `BUILD-LOG.md`.
