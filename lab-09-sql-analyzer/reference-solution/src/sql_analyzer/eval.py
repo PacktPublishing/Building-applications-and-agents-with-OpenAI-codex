@@ -1,14 +1,17 @@
 from __future__ import annotations
 
+import argparse
 import asyncio
 import os
+import sqlite3
 from dataclasses import dataclass
+from pathlib import Path
 
 from dotenv import load_dotenv
 
 from .app import ask
-from .db import initialize_database, run_readonly_query
 from .config import get_db_path
+from .db import run_readonly_query
 from .safety import validate_readonly_sql
 
 
@@ -43,25 +46,32 @@ def run_local_safety_checks() -> list[tuple[str, bool, str]]:
     return results
 
 
-async def run_agent_checks() -> list[tuple[str, bool, str]]:
+async def run_agent_checks(db_path: Path) -> list[tuple[str, bool, str]]:
     if not os.getenv("OPENAI_API_KEY"):
         return [("agent_checks", True, "Skipped because OPENAI_API_KEY is not set.")]
 
     results = []
     for case in CASES[:3]:
-        answer = await ask(case.question)
+        answer = await ask(case.question, db_path=db_path)
         ok = bool(answer.sql and answer.explanation and answer.rows)
         results.append((case.id, ok, answer.explanation[:120]))
     return results
 
 
-async def async_main() -> int:
+async def async_main(argv: list[str] | None = None) -> int:
     load_dotenv()
-    initialize_database(get_db_path())
-    run_readonly_query("SELECT COUNT(*) AS product_count FROM products")
+    parser = argparse.ArgumentParser(description="Evaluate the SQL Analyzer against an existing SQLite database.")
+    parser.add_argument("--db-path", type=Path, help="Path to an existing SQLite database.")
+    args = parser.parse_args(argv)
+    db_path = (args.db_path or get_db_path()).expanduser().resolve()
+
+    try:
+        run_readonly_query("SELECT COUNT(*) AS product_count FROM products", path=db_path)
+    except sqlite3.Error as exc:
+        parser.exit(1, f"Could not read the evaluation database at {db_path}: {exc}\n")
 
     rows = run_local_safety_checks()
-    rows.extend(await run_agent_checks())
+    rows.extend(await run_agent_checks(db_path))
 
     print("| Check | Pass | Detail |")
     print("|---|---:|---|")

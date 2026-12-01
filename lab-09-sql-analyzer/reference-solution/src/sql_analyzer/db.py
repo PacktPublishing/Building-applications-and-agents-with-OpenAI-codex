@@ -55,7 +55,7 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
 
 def connect_readonly(path: Path | None = None) -> sqlite3.Connection:
     db_path = path or get_db_path()
-    uri = f"file:{db_path.resolve()}?mode=ro"
+    uri = f"{db_path.resolve().as_uri()}?mode=ro"
     conn = sqlite3.connect(uri, uri=True)
     conn.row_factory = sqlite3.Row
     conn.set_authorizer(readonly_authorizer)
@@ -64,7 +64,7 @@ def connect_readonly(path: Path | None = None) -> sqlite3.Connection:
 
 def connect_readonly_schema(path: Path | None = None) -> sqlite3.Connection:
     db_path = path or get_db_path()
-    uri = f"file:{db_path.resolve()}?mode=ro"
+    uri = f"{db_path.resolve().as_uri()}?mode=ro"
     conn = sqlite3.connect(uri, uri=True)
     conn.row_factory = sqlite3.Row
     return conn

@@ -47,3 +47,13 @@
   `replay-environment/labs/lab-09-sql-analyzer/`.
 - Updated titles, `workflow_name`, trace metadata, the agent contract test,
   README paths, prompt packs, and repository-level guides to Lab 09.
+
+## Reference prompt pack and evaluation database
+
+- Removed Prompt 5 and its standalone copy from the reference solution.
+- Updated `sql-analyzer-eval` to open the selected SQLite database read-only
+  and pass its path to every agent-backed check.
+- Verification: 20 tests passed and 1 API-backed test skipped. The eval CLI
+  passed its local checks with both `--db-path` and `SQL_ANALYZER_DB_PATH`.
+  The database was byte-for-byte identical after both runs. The reference
+  demo exited with its expected message for a missing API key.

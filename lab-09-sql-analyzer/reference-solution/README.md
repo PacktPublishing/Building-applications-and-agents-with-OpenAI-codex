@@ -94,7 +94,13 @@ is not set.
 
 ```bash
 sql-analyzer-eval
+sql-analyzer-eval --db-path /path/to/ecommerce.db
 ```
+
+The eval command opens an existing database in read-only mode. It uses
+`data/ecommerce.db` by default, `SQL_ANALYZER_DB_PATH` when set, or the path
+passed with `--db-path`. Set up the sample database with the seed command above
+if you need one.
 
 The eval runner includes deterministic local checks for SQL safety and optional
 agent-backed questions when an API key is present.

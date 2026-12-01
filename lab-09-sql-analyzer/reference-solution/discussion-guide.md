@@ -44,10 +44,9 @@ Pay attention to these points:
 Notice how the Codex prompts are scoped:
 
 - Prompt 1 does not ask for the agent yet.
-- Prompt 2 asks for tools and tests only.
-- Prompt 3 wires the API-backed agent after local behavior is stable.
-- Prompt 4 hardens reliability.
-- Prompt 5 converts the build into reusable lab material.
+- Prompt 2 adds SQL safety checks and tests.
+- Prompt 3 exposes the database through read-only function tools.
+- Prompt 4 wires the API-backed agent after local behavior is stable.
 
 ## Common Mistakes
 
